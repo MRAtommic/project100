@@ -1,0 +1,20 @@
+# ============================================================
+#  Cloudflare Tunnel Configuration (Example)
+#  สำหรับ OrgChat บน Windows (ชี้โดเมน openchat.sbs)
+# ============================================================
+#
+# วิธีใช้งานบน Windows:
+# 1. นำไฟล์นี้ไปวางที่: %USERPROFILE%\.cloudflared\config.yml
+# 2. ใส่ tunnel UUID ของคุณแทน <YOUR_TUNNEL_UUID_HERE>
+# 3. ใส่ path credentials-file ให้ตรงกับเครื่องของคุณ
+# 4. ตรวจสอบพอร์ตบริการว่าตรงกับแอป (default: http://127.0.0.1:5005)
+# 5. รัน: cloudflared tunnel run <YOUR_TUNNEL_UUID_HERE>
+# ============================================================
+
+tunnel: <YOUR_TUNNEL_UUID_HERE>
+credentials-file: C:\Users\<YOUR_USERNAME>\.cloudflared\<YOUR_TUNNEL_UUID_HERE>.json
+
+ingress:
+  - hostname: openchat.sbs
+    service: http://127.0.0.1:5005
+  - service: http_status:404
